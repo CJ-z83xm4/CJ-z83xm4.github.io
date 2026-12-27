@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="斑斑的呼嚕工坊 Ben's Purr Nook — 喵時光、貓咪健康誌、貓咖與斑斑工作室的入口。">
+<meta name="description" content="斑斑的呼嚕工坊 Ben's Purr Nook — 喵時光、貓咪健康誌、貓咖、喵遊記與斑斑工作室的入口。">
 <title>斑斑的呼嚕工坊 Ben's Purr Nook</title>
 <meta name="theme-color" content="#fbf6ef">
 <link rel="icon" type="image/png" sizes="16x16" href="tab-home-16.png?v=5">
@@ -147,6 +147,33 @@ footer .ver{letter-spacing:.02em}
   .ico{position:absolute;top:16px;right:16px;margin:0}
   .block h2,.block .en{padding-right:50px}
 }
+/* ===== 五張卡片：工作室橫幅＋2×2（含喵遊記） ===== */
+.b-travel{--c:#1f7a86;--cs:#e2f2f3}
+:root[data-theme=dark] .b-travel{--c:#76c4cd;--cs:rgba(118,196,205,.14)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b-travel{--c:#76c4cd;--cs:rgba(118,196,205,.14)}}
+/* 工作室橫幅 */
+.blocks{gap:12px}
+.b-studio{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ico h go" "ico p go";column-gap:16px;align-items:center;padding:14px 20px}
+.b-studio .ico{grid-area:ico;position:static;margin:0}
+.b-studio h2{grid-area:h;margin:0;padding:0}
+.b-studio .en{display:none}
+.b-studio p{grid-area:p;margin:0;display:block}
+.b-studio .go{grid-area:go;margin:0}
+/* 手機 */
+@media(max-width:560px){
+  .block{padding:13px 14px}
+  .b-studio{grid-template-areas:"ico h go";padding:12px 14px}
+  .b-studio p{display:none}
+  .blocks{gap:10px}
+}
+/* 矮視窗 */
+@media(min-width:561px) and (max-height:700px){
+  .block{padding-top:14px;padding-bottom:12px}
+  .hero{margin-bottom:12px}
+  .hero .portrait{width:76px;height:76px}
+  .b-studio{padding:10px 20px}
+  .block p{margin-bottom:6px}
+}
 </style>
 </head>
 <body class="deep">
@@ -183,8 +210,14 @@ footer .ver{letter-spacing:.02em}
     <a class="block b-cafe" href="https://personal-ai-os-8603a.web.app/os/">
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.500a2.500 2.500 0 0 1 0 5H16"/><path d="M9 3c-1 1.500 1 2.500 0 4M12.500 3c-1 1.500 1 2.500 0 4"/></svg></div>
       <h2>貓咖</h2><div class="en">Meow Café</div>
-      <p>日常行程、記帳與旅行，由店長小花幫忙記。</p>
+      <p>日常行程與記帳，由店長小花幫忙記。</p>
       <span class="go">走進貓咖 <i>→</i></span>
+    </a>
+    <a class="block b-travel" href="https://personal-ai-os-8603a.web.app/os/?view=travel">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="8" width="12" height="11" rx="2"/><path d="M10 8V3.500h4V8"/><path d="M10 11.500v4.500M14 11.500v4.500"/><path d="M8.500 19v1.500M15.500 19v1.500"/></svg></div>
+      <h2>喵遊記</h2><div class="en">Meow Travels</div>
+      <p>行程、住宿與分帳，和家人一起規劃旅行。</p>
+      <span class="go">出發去 <i>→</i></span>
     </a>
   </div>
 </main>
